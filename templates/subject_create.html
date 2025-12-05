@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Créer une matière - LearnQuest{% endblock %}
+
+{% block navigation %}
+<li><a href="/subject/">Matières</a></li>
+<li><a href="/dashboard">Tableau de bord</a></li>
+<li><a href="/logout">Déconnexion</a></li>
+{% endblock %}
+
+{% block content %}
+<section aria-labelledby="create-heading">
+<h2 id="create-heading">Créer une nouvelle matière</h2>
+</section>
+
+<form method="POST" action="/subject/create">
+<fieldset>
+<legend>Détails de la matière</legend>
+
+<label for="name">Nom de la matière:</label>
+<input type="text" id="name" name="name" required placeholder="ex: Mathématiques 101" maxlength="100">
+
+<label for="description">Description:</label>
+<textarea id="description" name="description" placeholder="Décrivez le contenu et les objectifs d'apprentissage" rows="5"></textarea>
+
+<button type="submit">Créer la matière</button>
+<a href="/subject/">Annuler</a>
+</fieldset>
+</form>
+{% endblock %}

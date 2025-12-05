@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Éditer {{ subject.name }} - LearnQuest{% endblock %}
+
+{% block navigation %}
+<li><a href="/subject/">Matières</a></li>
+<li><a href="/subject/{{ subject.name }}">Retour</a></li>
+<li><a href="/dashboard">Tableau de bord</a></li>
+<li><a href="/logout">Déconnexion</a></li>
+{% endblock %}
+
+{% block content %}
+<section aria-labelledby="edit-heading">
+<h2 id="edit-heading">Éditer "{{ subject.name }}"</h2>
+</section>
+
+<form method="POST" action="/subject/{{ subject.name }}/edit">
+<fieldset>
+<legend>Détails de la matière</legend>
+
+<label for="name">Nom de la matière:</label>
+<input type="text" id="name" name="name" value="{{ subject.name }}" readonly>
+<small>Le nom de la matière ne peut pas être modifié</small>
+
+<label for="description">Description:</label>
+<textarea id="description" name="description" rows="5">{{ subject.description }}</textarea>
+
+<button type="submit">Enregistrer les modifications</button>
+<a href="/subject/{{ subject.name }}">Annuler</a>
+</fieldset>
+</form>
+{% endblock %}

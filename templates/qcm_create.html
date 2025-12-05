@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Créer un QCM - LearnQuest{% endblock %}
+
+{% block navigation %}
+<li><a href="/subject/">Mes matières</a></li>
+<li><a href="/dashboard">Tableau de bord</a></li>
+<li><a href="/logout">Déconnexion</a></li>
+{% endblock %}
+
+{% block content %}
+<section aria-labelledby="create-heading">
+<h2 id="create-heading">Créer un QCM pour {{ subject_name }}</h2>
+</section>
+
+<form method="POST">
+<fieldset>
+<legend>Détails du QCM</legend>
+
+<label for="title">Titre du QCM:</label>
+<input type="text" id="title" name="title" required value="{{ qcm_title or '' }}" placeholder="ex: Évaluation chapitre 3">
+
+<label for="points">Points:</label>
+<input type="number" id="points" name="points" value="{{ qcm_points or 10 }}" min="1">
+
+</fieldset>
+
+{% if questions %}
+<fieldset>
+<legend>Questions ajoutées ({{ questions|length }})</legend>
+<ol>
+{% for q in questions %}
+<li>{{ q.question }}
+<ol>
+<li>{{ q.options[0] }}{% if q.answer == q.options[0] %} ✓{% endif %}</li>
+<li>{{ q.options[1] }}{% if q.answer == q.options[1] %} ✓{% endif %}</li>
+<li>{{ q.options[2] }}{% if q.answer == q.options[2] %} ✓{% endif %}</li>
+</ol>
+</li>
+{% endfor %}
+</ol>
+</fieldset>
+{% endif %}
+
+<fieldset>
+<legend>Ajouter la question {{ questions|length + 1 }}</legend>
+
+<label for="question_text">Texte de la question:</label>
+<input type="text" id="question_text" name="question_text" placeholder="Entrez votre question (requis pour ajouter)">
+
+<label for="option_a">Option A:</label>
+<input type="text" id="option_a" name="option_a" placeholder="Option A (requis pour ajouter)">
+
+<label for="option_b">Option B:</label>
+<input type="text" id="option_b" name="option_b" placeholder="Option B (requis pour ajouter)">
+
+<label for="option_c">Option C:</label>
+<input type="text" id="option_c" name="option_c" placeholder="Option C (requis pour ajouter)">
+
+<label for="correct_answer">Réponse correcte:</label>
+<select id="correct_answer" name="correct_answer">
+<option value="">-- Sélectionner la réponse correcte (requis pour ajouter) --</option>
+<option value="a">Option A</option>
+<option value="b">Option B</option>
+<option value="c">Option C</option>
+</select>
+
+</fieldset>
+
+<button type="submit" name="action" value="add_question">Ajouter la question</button>
+<button type="submit" name="action" value="finish">Terminer le QCM</button>
+<a href="/subject/{{ subject_name }}">Annuler</a>
+</form>
+{% endblock %}

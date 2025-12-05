@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Matières - LearnQuest{% endblock %}
+
+{% block navigation %}
+<li><a href="/dashboard">Tableau de bord</a></li>
+{% if role == 'teacher' %}<li><a href="/subject/create">+ Créer une matière</a></li>{% endif %}
+<li><a href="/logout">Déconnexion</a></li>
+{% endblock %}
+
+{% block content %}
+<section aria-labelledby="subjects-heading">
+<h2 id="subjects-heading">Matières</h2>
+{% if role == 'teacher' %}
+<p><a href="/subject/create">Créer une nouvelle matière</a></p>
+{% endif %}
+</section>
+
+{% if subjects %}
+<section aria-labelledby="list-heading">
+<h2 id="list-heading">Matières disponibles</h2>
+<ol>
+{% for subject in subjects %}
+<li>
+<strong><a href="/subject/{{ subject.name }}">{{ subject.name }}</a></strong>
+<div>{{ subject.description or 'Aucune description' }}</div>
+<dl>
+<dt>Enseignant</dt><dd>{{ subject.teacher }}</dd>
+<dt>Créée le</dt><dd>{{ subject.created_at }}</dd>
+</dl>
+{% if role == 'teacher' and subject.teacher == session.username %}
+<div>
+<a href="/subject/{{ subject.name }}/edit">Éditer</a>
+<form method="POST" action="/subject/{{ subject.name }}/delete">
+<button type="submit">Supprimer</button>
+</form>
+</div>
+{% endif %}
+</li>
+{% endfor %}
+</ol>
+</section>
+{% else %}
+<section>
+<p>Aucune matière disponible pour le moment.</p>
+{% if role == 'teacher' %}<p><a href="/subject/create">Créer la première matière</a></p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

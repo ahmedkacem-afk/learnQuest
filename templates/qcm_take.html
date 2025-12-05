@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Répondre au QCM - LearnQuest{% endblock %}
+
+{% block navigation %}
+<li><a href="/subject/">Matières</a></li>
+<li><a href="/dashboard">Tableau de bord</a></li>
+<li><a href="/logout">Déconnexion</a></li>
+{% endblock %}
+
+{% block content %}
+<section aria-labelledby="qcm-heading">
+<h2 id="qcm-heading">{{ qcm.title }}</h2>
+<p>Points: {{ qcm.points }}</p>
+</section>
+
+<form method="POST">
+<fieldset>
+<legend>Questions</legend>
+
+{% for question in qcm.questions %}
+{% set q_index = loop.index0 %}
+<fieldset id="question-{{ q_index }}">
+<legend>Question {{ loop.index }}</legend>
+<p>{{ question.question }}</p>
+
+<fieldset>
+<legend>Options</legend>
+{% for option in question.options %}
+<label>
+<input type="radio" name="question_{{ q_index }}" value="{{ option }}" required>
+{{ option }}
+</label>
+<br>
+{% endfor %}
+</fieldset>
+</fieldset>
+{% endfor %}
+
+<button type="submit">Soumettre les réponses</button>
+<a href="/subject/{{ subject_name }}">Annuler</a>
+</fieldset>
+</form>
+{% endblock %}

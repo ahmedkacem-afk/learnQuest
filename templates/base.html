@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}LearnQuest{% endblock %}</title>
+<style>
+body{margin:0;padding:1rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.5;color:#000;background:#fff}
+header{margin-bottom:2rem;border-bottom:1px solid #999}
+h1{margin:0 0 1rem 0;font-size:1.5em}
+nav{margin:1rem 0}
+nav a{display:inline-block;margin-right:1rem;text-decoration:none;color:#00c}
+nav a:visited{color:#609}
+main{max-width:70rem;margin:2rem 0}
+section{margin:2rem 0}
+section h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:0.5rem}
+fieldset{border:1px solid #999;padding:1rem;margin:1rem 0}
+legend{padding:0 0.5rem;font-weight:bold}
+label{display:block;margin:1rem 0 0.25rem 0;font-weight:bold}
+input,select,textarea{width:100%;max-width:30rem;padding:0.5rem;margin-bottom:0.5rem;border:1px solid #999;font-family:inherit}
+button{padding:0.75rem 1.5rem;background:#00c;color:#fff;border:none;cursor:pointer;font-family:inherit}
+button:hover{background:#006}
+button:active{background:#003}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #999;font-size:0.875em;color:#666}
+.alert{padding:1rem;margin:1rem 0;border-left:4px solid}
+.alert-info{border-color:#00c;background:#e6f2ff}
+.alert-success{border-color:#0c0;background:#f0fff0}
+.alert-danger{border-color:#c00;background:#ffe6e6}
+.alert-warning{border-color:#c60;background:#fff9e6}
+</style>
+</head>
+<body>
+<header>
+<h1>LearnQuest</h1>
+<nav role="navigation" aria-label="Main navigation">
+<ul style="list-style: disc; padding-left: 1.25rem; margin: 0;">
+{% block navigation %}{% endblock %}
+</ul>
+</nav>
+</header>
+<main role="main">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<div class="alert alert-{{ 'danger' if category == 'danger' else 'success' if category == 'success' else 'info' if category == 'info' else 'warning' }}">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer>
+<p>&copy; 2025 LearnQuest. Tous droits réservés.</p>
+</footer>
+</body>
+</html>

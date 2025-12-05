@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Ressources - LearnQuest{% endblock %}
+
+{% block navigation %}
+<li><a href="/subject/">Matières</a></li>
+<li><a href="/subject/{{ subject.name }}">Retour à la matière</a></li>
+<li><a href="/dashboard">Tableau de bord</a></li>
+<li><a href="/logout">Déconnexion</a></li>
+{% endblock %}
+
+{% block content %}
+<section aria-labelledby="resources-heading">
+<h2 id="resources-heading">Ressources - {{ subject.name }}</h2>
+<p>Matériel d'étude et ressources d'apprentissage pour {{ subject.name }}.</p>
+</section>
+
+{% if is_owner %}
+<section aria-labelledby="upload-heading">
+<h2 id="upload-heading">Télécharger une nouvelle ressource</h2>
+<form method="POST" action="/subject/{{ subject.name }}/resources/upload" enctype="multipart/form-data">
+<fieldset>
+<legend>Télécharger un fichier</legend>
+
+<label for="file">Sélectionner un fichier:</label>
+<input type="file" id="file" name="file" accept=".pdf,.txt,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+<p>Autorisés: pdf, txt, doc, docx, ppt, pptx, xls, xlsx, png, jpg, jpeg.</p>
+
+<button type="submit">Télécharger</button>
+</fieldset>
+</form>
+</section>
+{% endif %}
+
+<section aria-labelledby="resource-list-heading">
+<h2 id="resource-list-heading">Ressources disponibles</h2>
+{% if resources %}
+<ol id="resources-list">
+{% for resource in resources %}
+<li>
+<strong>{{ resource }}</strong>
+<div>Actions: <a href="/subject/{{ subject.name }}/resources/{{ resource }}/download">Télécharger</a>{% if is_owner %} | 
+<form style="display:inline" method="POST" action="/subject/{{ subject.name }}/resources/{{ resource }}/delete">
+<button type="submit">Supprimer</button>
+</form>{% endif %}</div>
+</li>
+{% endfor %}
+</ol>
+{% else %}
+<p>Aucune ressource disponible.{% if is_owner %} Téléchargez des fichiers ci-dessus.{% endif %}</p>
+{% endif %}
+</section>
+{% endblock %}

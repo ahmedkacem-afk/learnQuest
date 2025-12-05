@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord enseignant - LearnQuest{% endblock %}
+
+{% block navigation %}
+<li><a href="/subject/">Mes matières</a></li>
+<li><a href="/subject/create">+ Créer une matière</a></li>
+<li><a href="/dashboard">Tableau de bord</a></li>
+<li><a href="/logout">Déconnexion</a></li>
+{% endblock %}
+
+{% block content %}
+<section aria-labelledby="welcome-heading">
+<h2 id="welcome-heading">Bienvenue, {{ username }}!</h2>
+<p>Gérez vos matières, créez des QCM et suivez les progrès des étudiants.</p>
+</section>
+
+<section aria-labelledby="subjects-heading">
+<h2 id="subjects-heading">Mes matières</h2>
+{% set subjects_to_show = my_subjects if my_subjects is defined else subjects|selectattr('teacher','equalto',username)|list %}
+{% if subjects_to_show %}
+<ol id="subjects-list">
+{% for subject in subjects_to_show %}
+<li>
+<strong><a href="/subject/{{ subject.name }}">{{ subject.name }}</a></strong>
+<div>{{ subject.description or 'Aucune description fournie.' }}</div>
+<div>Créée le: {{ subject.created_at }}</div>
+</li>
+{% endfor %}
+</ol>
+{% else %}
+<p>Aucune matière créée. <a href="/subject/create">Créez votre première matière</a></p>
+{% endif %}
+</section>
+
+<section aria-labelledby="actions-heading">
+<h2 id="actions-heading">Actions rapides</h2>
+<ul>
+<li><a href="/subject/create">Créer une nouvelle matière</a></li>
+</ul>
+</section>
+
+<section aria-labelledby="stats-heading">
+<h2 id="stats-heading">Statistiques</h2>
+<dl>
+<dt>Matières créées</dt><dd id="total-subjects">{{ subjects_to_show|length }}</dd>
+<dt>Étudiants inscrits</dt><dd id="total-students">{{ students|length }}</dd>
+<dt>QCMs créés</dt><dd id="total-qcms">{{ total_qcms if total_qcms is defined else 'N/A' }}</dd>
+</dl>
+</section>
+{% endblock %}

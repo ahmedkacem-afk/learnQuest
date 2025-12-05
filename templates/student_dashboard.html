@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord étudiant - LearnQuest{% endblock %}
+
+{% block navigation %}
+<li><a href="/subject/">Parcourir les matières</a></li>
+<li><a href="/dashboard">Tableau de bord</a></li>
+<li><a href="/logout">Déconnexion</a></li>
+{% endblock %}
+
+{% block content %}
+<section aria-labelledby="welcome-heading">
+<h2 id="welcome-heading">Bienvenue, {{ username }}!</h2>
+<p>Parcourez les matières et répondez aux QCM pour améliorer vos connaissances.</p>
+</section>
+
+<section aria-labelledby="summary-heading">
+<h2 id="summary-heading">Aperçu rapide</h2>
+<dl>
+<dt>Points totaux</dt><dd>{{ points }}</dd>
+<dt>Badges obtenus</dt><dd>{% if badges and badges|length > 0 %}{{ badges|length }}{% else %}0{% endif %}</dd>
+</dl>
+</section>
+
+<section aria-labelledby="quick-links-heading">
+<h2 id="quick-links-heading">Liens rapides</h2>
+<ul>
+<li><a href="/subject/">Voir toutes les matières</a></li>
+</ul>
+</section>
+
+<section aria-labelledby="achievements-heading">
+<h2 id="achievements-heading">Mes succès</h2>
+<ul id="achievements-list">
+{% if badges and badges|length > 0 %}
+{% for badge in badges %}
+<li>[Badge] {{ badge }}</li>
+{% endfor %}
+{% else %}
+<li>Aucun badge pour le moment. Complétez des QCM pour en gagner!</li>
+{% endif %}
+</ul>
+</section>
+
+<section aria-labelledby="announcements-heading">
+<h2 id="announcements-heading">Annonces récentes</h2>
+<ul id="announcements-list">
+{% if announcements and announcements|length > 0 %}
+{% for item in announcements|reverse %}
+<li>
+<strong>{{ item.text }}</strong>
+<div>Par {{ item.author }} le {{ item.date }}</div>
+</li>
+{% endfor %}
+{% else %}
+<li>Aucune annonce.</li>
+{% endif %}
+</ul>
+</section>
+{% endblock %}

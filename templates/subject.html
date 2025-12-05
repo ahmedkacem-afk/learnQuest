@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ subject.name }} - LearnQuest{% endblock %}
+
+{% block navigation %}
+<li><a href="/subject/">Matières</a></li>
+<li><a href="/dashboard">Tableau de bord</a></li>
+{% if is_owner %}<li><a href="/subject/{{ subject.name }}/edit">Éditer</a></li>{% endif %}
+<li><a href="/logout">Déconnexion</a></li>
+{% endblock %}
+
+{% block content %}
+<section aria-labelledby="subject-heading">
+<h2 id="subject-heading">{{ subject.name }}</h2>
+<p>{{ subject.description or 'Aucune description fournie' }}</p>
+<dl>
+<dt>Enseignant</dt><dd>{{ subject.teacher }}</dd>
+<dt>Créée le</dt><dd>{{ subject.created_at }}</dd>
+</dl>
+{% if is_owner %}
+<form method="POST" action="/subject/{{ subject.name }}/delete">
+<button type="submit">Supprimer la matière</button>
+</form>
+{% endif %}
+</section>
+
+<section aria-labelledby="qcms-heading">
+<h2 id="qcms-heading">QCMs disponibles</h2>
+{% if is_owner %}
+<p><a href="/subject/{{ subject.name }}/qcm/create">+ Créer un nouveau QCM</a></p>
+{% endif %}
+{% if qcms %}
+<ol id="qcms-list">
+{% for qcm in qcms %}
+<li>
+<strong>{{ qcm.title }}</strong>
+<div>Questions: {{ qcm.questions|length }} | Points: {{ qcm.points }}</div>
+<div>
+{% if is_owner %}
+<a href="/subject/{{ subject.name }}/qcm/{{ qcm.filename }}/edit">Éditer</a>
+<form style="display:inline" method="POST" action="/subject/{{ subject.name }}/qcm/{{ qcm.filename }}/delete">
+<button type="submit">Supprimer</button>
+</form>
+{% else %}
+<a href="/subject/{{ subject.name }}/qcm/{{ qcm.filename }}/take">Répondre au QCM</a>
+{% endif %}
+</div>
+</li>
+{% endfor %}
+</ol>
+{% else %}
+<p>Aucun QCM disponible pour le moment.</p>
+{% endif %}
+</section>
+
+<section aria-labelledby="resources-heading">
+<h2 id="resources-heading">Ressources</h2>
+<ul>
+<li><a href="/subject/{{ subject.name }}/resources">Voir toutes les ressources</a>{% if is_owner %} (gérer et télécharger){% endif %}</li>
+</ul>
+</section>
+{% endblock %}

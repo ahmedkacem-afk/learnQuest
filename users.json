@@ -1,0 +1,8 @@
+{
+  "users": [[
+  {"username": "teacher1", "password": "hashed_password_here", "role": "teacher"},
+  {"username": "student1", "password": "hashed_password_here", "role": "student"},
+  {"username": "student2", "password": "hashed_password_here", "role": "student"}
+]
+]
+}
